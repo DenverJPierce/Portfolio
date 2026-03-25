@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denver J. Pierce | Modern Web Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+        
+        :root {
+            --accent: #6c63ff;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .section-bg {
+            background: #0f0f1a;
+        }
+
+        .card-bg {
+            background: #1a1a2e;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.9s ease forwards;
+        }
+
+        .glow-button {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(400%); }
+        }
+
+        .btn-hover:hover {
+            transform: translateY(-6px) scale(1.08);
+            box-shadow: 0 0 35px 10px rgba(108, 99, 255, 0.5);
+        }
+
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover {
+            transform: scale(1.06) translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(108, 99, 255, 0.4);
+        }
+
+        .project-card.selected {
+            border-color: #6c63ff;
+            box-shadow: 0 0 0 5px rgba(108, 99, 255, 0.3);
+            transform: scale(1.08);
+        }
+
+        .video-container {
+            position: relative;
+            background: linear-gradient(145deg, #1e1e2e, #2a2a40);
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            box-shadow: 0 20px 40px -15px rgba(108, 99, 255, 0.3);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body class="bg-[#0f0f1a] text-white">
+
+    <!-- NAVBAR -->
+    <nav class="bg-[#1a1a2e]/80 backdrop-blur-md border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-gradient-to-br from-violet-500 to-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold logo-font shadow-lg">DP</div>
+                    <span class="text-2xl font-semibold tracking-tight logo-font">Denver J. Pierce</span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#about" class="hover:text-[#6c63ff]">About</a>
+                    <a href="#projects" class="hover:text-[#6c63ff]">Projects</a>
+                    <a href="#skills" class="hover:text-[#6c63ff]">Skills</a>
+                    <a href="#services" class="hover:text-[#6c63ff]">Services</a>
+                    <a href="#contact" class="hover:text-[#6c63ff]">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="contactDiscord()" 
+                            class="glow-button px-6 py-2.5 text-sm font-semibold rounded-3xl border border-[#6c63ff] text-[#6c63ff] hover:bg-[#6c63ff] hover:text-white btn-hover flex items-center gap-2">
+                        <i class="fa-brands fa-discord"></i>
+                        Discord
+                    </button>
+                    <a href="https://www.fiverr.com/denver_pierce" target="_blank"
+                       class="glow-button px-6 py-2.5 text-sm font-semibold rounded-3xl bg-[#6c63ff] text-white btn-hover flex items-center gap-2">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Fiverr
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-6xl font-semibold leading-tight tracking-[-2px] logo-font mb-6">
+                I build modern websites<br>that help businesses <span class="text-[#6c63ff]">grow</span>
+            </h1>
+            <p class="text-xl text-gray-300 mb-10 max-w-md mx-auto">
+                Fast • Responsive • Clean design
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="contactDiscord()" 
+                        class="glow-button px-10 py-5 text-lg font-semibold rounded-3xl bg-[#6c63ff] text-white btn-hover flex items-center justify-center gap-3 shadow-2xl">
+                    <i class="fa-brands fa-discord text-3xl"></i>
+                    Contact me on Discord
+                </button>
+                
+                <a href="https://www.fiverr.com/denver_pierce" target="_blank"
+                   class="glow-button px-10 py-5 text-lg font-semibold rounded-3xl border-2 border-[#6c63ff] text-[#6c63ff] btn-hover flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Order on Fiverr
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-16 section-bg">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-4xl font-semibold mb-6 logo-font">About Me</h2>
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    I am a web developer focused on creating modern and user-friendly websites.<br>
+                    I work with HTML, CSS and JavaScript to build clean, fast and responsive designs.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-16 bg-[#1a1a2e]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-semibold logo-font">Featured Projects</h2>
+                <p class="text-gray-400 mt-2">Click to select • Hover to feel the magic</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- Проект 1 - Машины -->
+                <div onclick="selectProject(this)" class="project-card card-bg border-2 border-transparent rounded-3xl p-6 cursor-pointer selected">
+                    <h3 class="text-2xl font-semibold mb-3">Car Website</h3>
+                    <p class="text-gray-400 mb-6">Modern online car catalog with smooth filters and stunning interface.</p>
+                    
+                    <div class="video-container mb-6">
+                        <iframe src="https://www.youtube.com/embed/pGwhuhUYZFA" 
+                                title="Car Website Demo" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen></iframe>
+                    </div>
+                    
+                    <button onclick="visitSite(event, 'https://denverjpierce.github.io/DriveX-Site/')" 
+                            class="w-full py-4 bg-[#6c63ff] hover:bg-[#7c74ff] text-white font-semibold rounded-3xl btn-hover">
+                        Visit Site
+                    </button>
+                </div>
+
+                <!-- Проект 2 - Фитнес -->
+                <div onclick="selectProject(this)" class="project-card card-bg border-2 border-transparent rounded-3xl p-6 cursor-pointer">
+                    <h3 class="text-2xl font-semibold mb-3">Fitness Website</h3>
+                    <p class="text-gray-400 mb-6">Dynamic fitness platform with booking and progress tracking.</p>
+                    
+                    <div class="video-container mb-6">
+                        <iframe src="https://www.youtube.com/embed/LGpSJexpHcs" 
+                                title="Fitness Website Demo" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen></iframe>
+                    </div>
+                    
+                    <button onclick="visitSite(event, 'https://denverjpierce.github.io/ForgFitness-Site/')" 
+                            class="w-full py-4 bg-[#6c63ff] hover:bg-[#7c74ff] text-white font-semibold rounded-3xl btn-hover">
+                        Visit Site
+                    </button>
+                </div>
+
+                <!-- Проект 3 - Магазин -->
+                <div onclick="selectProject(this)" class="project-card card-bg border-2 border-transparent rounded-3xl p-6 cursor-pointer">
+                    <h3 class="text-2xl font-semibold mb-3">Online Store</h3>
+                    <p class="text-gray-400 mb-6">Full-featured e-commerce with cart and checkout.</p>
+                    
+                    <div class="video-container mb-6">
+                        <iframe src="https://www.youtube.com/embed/k9i1GN6HiDA" 
+                                title="Online Store Demo" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen></iframe>
+                    </div>
+                    
+                    <button onclick="visitSite(event, 'https://denverjpierce.github.io/Yes-Original-Site/')" 
+                            class="w-full py-4 bg-[#6c63ff] hover:bg-[#7c74ff] text-white font-semibold rounded-3xl btn-hover">
+                        Visit Site
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-16 section-bg">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-semibold text-center mb-10 logo-font">Skills</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div onclick="toggleSkill(this)" class="skill-card card-bg p-8 rounded-3xl text-center cursor-pointer border border-transparent hover:border-[#6c63ff]">
+                    <i class="fa-brands fa-html5 text-5xl text-orange-500 mb-4"></i>
+                    <h4 class="font-semibold">HTML5</h4>
+                </div>
+                <div onclick="toggleSkill(this)" class="skill-card card-bg p-8 rounded-3xl text-center cursor-pointer border border-transparent hover:border-[#6c63ff]">
+                    <i class="fa-brands fa-css3-alt text-5xl text-blue-500 mb-4"></i>
+                    <h4 class="font-semibold">CSS / Tailwind</h4>
+                </div>
+                <div onclick="toggleSkill(this)" class="skill-card card-bg p-8 rounded-3xl text-center cursor-pointer border border-transparent hover:border-[#6c63ff]">
+                    <i class="fa-brands fa-js text-5xl text-yellow-400 mb-4"></i>
+                    <h4 class="font-semibold">JavaScript</h4>
+                </div>
+                <div onclick="toggleSkill(this)" class="skill-card card-bg p-8 rounded-3xl text-center cursor-pointer border border-transparent hover:border-[#6c63ff]">
+                    <i class="fa-solid fa-mobile-screen-button text-5xl text-emerald-500 mb-4"></i>
+                    <h4 class="font-semibold">Responsive Design</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-16 bg-[#1a1a2e]">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-semibold text-center mb-12 logo-font">Services</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-bg p-8 rounded-3xl">
+                    <h3 class="text-2xl font-semibold mb-2">Landing Page</h3>
+                    <p class="text-gray-400 mb-8">High-converting landing page</p>
+                    <div class="text-5xl font-bold text-[#6c63ff]">from $50</div>
+                </div>
+                <div class="card-bg p-8 rounded-3xl">
+                    <h3 class="text-2xl font-semibold mb-2">Business Website</h3>
+                    <p class="text-gray-400 mb-8">Full multi-page website</p>
+                    <div class="text-5xl font-bold text-[#6c63ff]">from $80</div>
+                </div>
+                <div class="card-bg p-8 rounded-3xl">
+                    <h3 class="text-2xl font-semibold mb-2">Online Store</h3>
+                    <p class="text-gray-400 mb-8">Complete e-commerce solution</p>
+                    <div class="text-5xl font-bold text-[#6c63ff]">from $120</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-16 section-bg">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-semibold mb-6 logo-font">Let’s work together</h2>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <button onclick="contactDiscord()" 
+                        class="glow-button flex-1 py-7 text-xl font-semibold rounded-3xl bg-[#6c63ff] text-white btn-hover flex items-center justify-center gap-4">
+                    <i class="fa-brands fa-discord text-4xl"></i>
+                    Write me on Discord
+                </button>
+                
+                <a href="https://www.fiverr.com/denver_pierce" target="_blank"
+                   class="glow-button flex-1 py-7 text-xl font-semibold rounded-3xl border-2 border-[#6c63ff] text-[#6c63ff] btn-hover flex items-center justify-center gap-4">
+                    <i class="fa-solid fa-cart-shopping text-4xl"></i>
+                    Order on Fiverr
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-10 text-center text-sm text-gray-400">
+        <div class="max-w-6xl mx-auto px-6">
+            © 2026 Denver J. Pierce • All rights reserved
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button onclick="scrollToTop()" id="backToTop"
+            class="hidden fixed bottom-8 right-8 w-14 h-14 bg-[#6c63ff] rounded-3xl text-white text-3xl shadow-2xl flex items-center justify-center hover:scale-110 z-50">
+        ↑
+    </button>
+
+    <script>
+        function contactDiscord() {
+            window.open('https://discord.com/app', '_blank');
+            navigator.clipboard.writeText('@denver_pierce');
+        }
+
+        function selectProject(card) {
+            document.querySelectorAll('.project-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        }
+
+        function visitSite(e, url) {
+            e.stopImmediatePropagation();
+            window.open(url, '_blank');
+        }
+
+        function toggleSkill(el) {
+            document.querySelectorAll('.skill-card').forEach(card => card.classList.remove('!border-[#6c63ff]'));
+            el.classList.add('!border-[#6c63ff]');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTop');
+            btn.classList.toggle('hidden', window.scrollY < 400);
+        });
+
+        window.onload = () => {
+            document.querySelectorAll('section').forEach((section, i) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    section.style.transition = 'all 0.8s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, 100 + i * 150);
+            });
+        };
+    </script>
+</body>
+</html>
